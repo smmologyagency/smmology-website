@@ -215,3 +215,15 @@ h3 { font-weight: 700; letter-spacing: -.02em; }
 @media (max-width: 700px) { .cs-stats { grid-template-columns: 1fr; } }
 .case-link { font-weight: 600; color: #404C70; text-decoration: none; border-bottom: 1px solid rgba(64, 76, 112, .35); padding-bottom: 2px; }
 .case-link:hover { border-color: #404C70; }
+
+/* Nav over a dark header (blog posts, case study): light text until it turns into the frosted bar */
+nav.is-top.on-dark .nav-logo { color: #fff !important; }
+nav.is-top.on-dark .nav-links a:not(.btn):not(.btn-pink) { color: #E1E5EE !important; }
+nav.is-top.on-dark .nav-links a:not(.btn):not(.btn-pink):hover,
+nav.is-top.on-dark .nav-links a.active { color: #fff !important; }
+nav.is-top.on-dark .btn-pink, nav.is-top.on-dark .nav-links .btn { background: #EDA4BF !important; color: #161B28 !important; }
+nav.is-top.on-dark .nav-burger span { background: #fff; }
+.menu-open nav.is-top.on-dark .nav-burger span { background: #404C70; }
+@media (max-width: 900px) { .menu-open nav.on-dark .nav-logo { color: #404C70 !important; } }
+.menu-open nav.is-top.on-dark .nav-links a:not(.btn):not(.btn-pink) { color: #161B28 !important; }
+.menu-open nav.is-top.on-dark .nav-links .btn, .menu-open nav.is-top.on-dark .btn-pink { background: #404C70 !important; color: #fff !important; }

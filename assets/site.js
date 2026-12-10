@@ -86,6 +86,34 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
     setTimeout(go, 900);
 
+    /* Is the top of the page dark? Then the see-through nav needs light text. */
+    function isDark(el) {
+      for (var e = el; e && e !== document.documentElement; e = e.parentElement) {
+        var cs = getComputedStyle(e), m = cs.backgroundColor.match(/[\d.]+/g);
+        var img = cs.backgroundImage && cs.backgroundImage !== 'none' ? cs.backgroundImage.match(/rgba?\([^)]*\)|#[0-9a-f]{6}/i) : null;
+        if (!(m && (m.length < 4 || +m[3] > 0.5)) && img) {
+          var v = img[0];
+          m = v[0] === '#' ? [1, 3, 5].map(function (i) { return parseInt(v.slice(i, i + 2), 16); }) : v.match(/[\d.]+/g);
+        }
+        if (m && (m.length < 4 || +m[3] > 0.5)) {
+          return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) < 140;
+        }
+      }
+      return false;
+    }
+    function checkNavTone() {
+      if (!nav) return;
+      var navH = nav.getBoundingClientRect().height || 68;
+      var under = null;
+      nav.style.pointerEvents = 'none';
+      var stack = document.elementsFromPoint(Math.round(window.innerWidth / 2), Math.round(navH + 8));
+      nav.style.pointerEvents = '';
+      for (var i = 0; i < stack.length; i++) { if (!nav.contains(stack[i]) && !stack[i].closest('.scroll-line,.mobile-cta')) { under = stack[i]; break; } }
+      nav.classList.toggle('on-dark', !!under && isDark(under));
+    }
+    checkNavTone();
+    window.addEventListener('resize', checkNavTone);
+
     /* Scroll: nav state, progress, hero image drift */
     var heroImg = document.querySelector('.hero-visual img');
     var ticking = false, scrollTimer;
