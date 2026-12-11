@@ -255,3 +255,41 @@ nav.is-top.on-dark .nav-burger span { background: #fff; }
 .hero .hero-proof p.hp-item { grid-area: 1 / 1; margin: 0; max-width: none; font-family: var(--hf); font-style: italic; font-size: 1.15rem !important; line-height: 1.45 !important; color: #161B28; opacity: 0; transform: translate3d(0, 8px, 0); visibility: hidden; transition: opacity .7s var(--ease-out), transform .8s var(--ease-out), visibility .7s; }
 .hero .hero-proof p.hp-item.is-on { opacity: 1; transform: none; visibility: visible; }
 .hero .hero-proof p.hp-item span { display: block; margin-top: 6px; font: 500 .8rem/1.4 'Outfit', sans-serif; font-style: normal; color: #555; letter-spacing: .02em; }
+
+/* ---------- Quote transitions (options) ---------- */
+.hero-rot { position: relative; }
+.hero-rot .hp-bar { position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: rgba(237,164,191,.35); overflow: hidden; }
+.hero-rot .hp-bar i { display: block; width: 100%; height: 100%; background: #C76A8F; transform-origin: top; transform: scaleY(0); }
+.hero-rot.is-timing .hp-bar i { transform: scaleY(1); transition: transform 6s linear; }
+.hero.hero .hero-proof.hero-rot { border-left-color: transparent; }
+
+/* A · Rise: old quote lifts away, new one rises in with a blur */
+html[data-tx="rise"] .hero .hero-proof p.hp-item, html[data-tx="rise"] .t-slide { transform: translate3d(0, 28px, 0); filter: blur(8px); transition: opacity .8s var(--ease-out), transform 1s var(--ease-out), filter .8s var(--ease-out), visibility .8s; }
+html[data-tx="rise"] .hero .hero-proof p.hp-item.is-on, html[data-tx="rise"] .t-slide.is-on { transform: none; filter: none; }
+html[data-tx="rise"] .hero .hero-proof p.hp-item.is-out, html[data-tx="rise"] .t-slide.is-leaving { transform: translate3d(0, -28px, 0); filter: blur(8px); }
+
+/* B · Slide: quotes glide across like a card deck */
+html[data-tx="slide"] .hero .hero-proof p.hp-item, html[data-tx="slide"] .t-slide { transform: translate3d(70px, 0, 0); transition: opacity .7s var(--ease-out), transform 1s var(--ease-out), visibility .7s; }
+html[data-tx="slide"] .hero .hero-proof p.hp-item.is-on, html[data-tx="slide"] .t-slide.is-on { transform: none; }
+html[data-tx="slide"] .hero .hero-proof p.hp-item.is-out, html[data-tx="slide"] .t-slide.is-leaving { transform: translate3d(-70px, 0, 0); }
+
+/* C · Words: each word rises in one after another */
+html[data-tx="words"] .hero .hero-proof p.hp-item, html[data-tx="words"] .t-slide { transition: opacity .5s var(--ease-out), visibility .5s; transform: none; }
+.tx-w { display: inline-block; opacity: 0; transform: translate3d(0, .6em, 0); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); transition-delay: var(--wd, 0s); }
+html[data-tx="words"] .is-on .tx-w { opacity: 1; transform: none; }
+html:not([data-tx="words"]) .tx-w { opacity: 1; transform: none; transition: none; }
+
+/* D · Flip: the quote flips over like a card */
+html[data-tx="flip"] .hero-rot, html[data-tx="flip"] .t-track { perspective: 900px; }
+html[data-tx="flip"] .hero .hero-proof p.hp-item, html[data-tx="flip"] .t-slide { transform: rotateX(-80deg); transform-origin: 50% 0; backface-visibility: hidden; transition: opacity .6s var(--ease-out), transform 1s var(--ease-out), visibility .6s; }
+html[data-tx="flip"] .hero .hero-proof p.hp-item.is-on, html[data-tx="flip"] .t-slide.is-on { transform: none; }
+html[data-tx="flip"] .hero .hero-proof p.hp-item.is-out, html[data-tx="flip"] .t-slide.is-leaving { transform: rotateX(80deg); transform-origin: 50% 100%; }
+
+.tx-picker { position: fixed; right: 16px; bottom: 16px; z-index: 9999; background: rgba(22, 27, 40, .92); color: #fff; padding: 10px; border-radius: 14px; display: flex; flex-direction: column; gap: 4px; font: 500 12px/1.3 'Outfit', sans-serif; box-shadow: 0 12px 32px -12px rgba(0,0,0,.5); }
+.tx-picker p { margin: 0 4px 4px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #C5CBDD; }
+.tx-picker button { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 8px; color: #E1E5EE; }
+.tx-picker button:hover { background: rgba(255,255,255,.08); }
+.tx-picker button[aria-pressed="true"] { background: #EDA4BF; color: #161B28; }
+@media (max-width: 700px) { .tx-picker { bottom: 84px; left: 12px; right: 12px; flex-direction: row; flex-wrap: wrap; justify-content: center; } .tx-picker p { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tx-w { opacity: 1 !important; transform: none !important; } }
+.hero-proof .tx-w, .t-slide .tx-w { display: inline-block !important; margin: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; }

@@ -194,20 +194,61 @@
       restart();
     });
 
-    /* Hero proof: rotate quotes, pause on hover */
+    /* Split quote text into words (used by the "Words" transition) */
+    function splitWords(el) {
+      var n = el.firstChild;
+      if (!n || n.nodeType !== 3) return;
+      var frag = document.createDocumentFragment(), d = 0;
+      n.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var s = document.createElement('span'); s.className = 'tx-w'; s.textContent = w; s.style.setProperty('--wd', (d++ * 0.045) + 's');
+        frag.appendChild(s);
+      });
+      el.replaceChild(frag, n);
+    }
+    document.querySelectorAll('.hero-rot .hp-item, .t-slide blockquote').forEach(splitWords);
+
+    /* Hero proof: rotate quotes with a timer line, pause on hover */
     document.querySelectorAll('.hero-rot').forEach(function (box) {
       var items = box.querySelectorAll('.hp-item');
       if (items.length < 2 || reduce) return;
-      var k = 0, hold = false;
-      box.addEventListener('mouseenter', function () { hold = true; });
-      box.addEventListener('mouseleave', function () { hold = false; });
-      setInterval(function () {
-        if (hold || document.hidden) return;
-        items[k].classList.remove('is-on'); items[k].setAttribute('aria-hidden', 'true');
+      var bar = document.createElement('span'); bar.className = 'hp-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+      box.appendChild(bar);
+      var k = 0, hold = false, t;
+      function tick() {
+        box.classList.remove('is-timing'); void box.offsetWidth; box.classList.add('is-timing');
+        clearTimeout(t); t = setTimeout(next, 6000);
+      }
+      function next() {
+        if (hold || document.hidden) { t = setTimeout(next, 800); return; }
+        var old = items[k];
+        old.classList.remove('is-on'); old.classList.add('is-out'); old.setAttribute('aria-hidden', 'true');
+        setTimeout(function () { old.classList.remove('is-out'); }, 1000);
         k = (k + 1) % items.length;
         items[k].classList.add('is-on'); items[k].removeAttribute('aria-hidden');
-      }, 6000);
+        tick();
+      }
+      box.addEventListener('mouseenter', function () { hold = true; });
+      box.addEventListener('mouseleave', function () { hold = false; });
+      tick();
     });
+
+    /* Transition picker: preview only */
+    if (/vercel\.app$|localhost|127\.0\.0\.1/.test(location.hostname) && document.querySelector('.hero-rot, .t-carousel')) {
+      var tx = [['rise', 'A · Rise'], ['slide', 'B · Slide'], ['words', 'C · Words'], ['flip', 'D · Flip']];
+      var pick = document.createElement('div'); pick.className = 'tx-picker';
+      pick.innerHTML = '<p>Quote transition (preview only)</p>' + tx.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+      document.body.appendChild(pick);
+      var setTx = function (v) {
+        root.setAttribute('data-tx', v);
+        try { localStorage.setItem('smm-tx', v); } catch (e) {}
+        pick.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+      };
+      var savedTx = 'rise'; try { savedTx = localStorage.getItem('smm-tx') || 'rise'; } catch (e) {}
+      pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTx(b.dataset.v); });
+      setTx(savedTx);
+    }
 
     if (reduce || !window.matchMedia('(hover: hover)').matches) return;
 
