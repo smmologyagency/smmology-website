@@ -234,21 +234,8 @@
       tick();
     });
 
-    /* Transition picker: preview only */
-    if (/vercel\.app$|localhost|127\.0\.0\.1/.test(location.hostname) && document.querySelector('.hero-rot, .t-carousel')) {
-      var tx = [['rise', 'A · Rise'], ['slide', 'B · Slide'], ['words', 'C · Words'], ['flip', 'D · Flip']];
-      var pick = document.createElement('div'); pick.className = 'tx-picker';
-      pick.innerHTML = '<p>Quote transition (preview only)</p>' + tx.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
-      document.body.appendChild(pick);
-      var setTx = function (v) {
-        root.setAttribute('data-tx', v);
-        try { localStorage.setItem('smm-tx', v); } catch (e) {}
-        pick.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
-      };
-      var savedTx = 'rise'; try { savedTx = localStorage.getItem('smm-tx') || 'rise'; } catch (e) {}
-      pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTx(b.dataset.v); });
-      setTx(savedTx);
-    }
+    /* Quote transition: Words (Diana's pick) */
+    root.setAttribute('data-tx', 'words');
 
     if (reduce || !window.matchMedia('(hover: hover)').matches) return;
 
