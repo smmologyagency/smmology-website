@@ -249,3 +249,9 @@ nav.is-top.on-dark .nav-burger span { background: #fff; }
 .t-dot[aria-current="true"] { width: 24px; background: #F4BFD2; }
 @media (max-width: 900px) { .t-carousel { padding: 32px 24px 28px; } }
 @media (max-width: 800px) { .t-wrap { grid-template-columns: 1fr !important; } .t-wrap video { min-height: 0 !important; aspect-ratio: 9 / 16; max-height: 70vh; } }
+
+/* Hero proof: rotates through the same quotes as the carousel */
+.hero .hero-proof.hero-rot { display: grid; font-size: 1rem !important; }
+.hero .hero-proof p.hp-item { grid-area: 1 / 1; margin: 0; max-width: none; font-family: var(--hf); font-style: italic; font-size: 1.15rem !important; line-height: 1.45 !important; color: #161B28; opacity: 0; transform: translate3d(0, 8px, 0); visibility: hidden; transition: opacity .7s var(--ease-out), transform .8s var(--ease-out), visibility .7s; }
+.hero .hero-proof p.hp-item.is-on { opacity: 1; transform: none; visibility: visible; }
+.hero .hero-proof p.hp-item span { display: block; margin-top: 6px; font: 500 .8rem/1.4 'Outfit', sans-serif; font-style: normal; color: #555; letter-spacing: .02em; }

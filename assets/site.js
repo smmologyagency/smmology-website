@@ -194,6 +194,21 @@
       restart();
     });
 
+    /* Hero proof: rotate quotes, pause on hover */
+    document.querySelectorAll('.hero-rot').forEach(function (box) {
+      var items = box.querySelectorAll('.hp-item');
+      if (items.length < 2 || reduce) return;
+      var k = 0, hold = false;
+      box.addEventListener('mouseenter', function () { hold = true; });
+      box.addEventListener('mouseleave', function () { hold = false; });
+      setInterval(function () {
+        if (hold || document.hidden) return;
+        items[k].classList.remove('is-on'); items[k].setAttribute('aria-hidden', 'true');
+        k = (k + 1) % items.length;
+        items[k].classList.add('is-on'); items[k].removeAttribute('aria-hidden');
+      }, 6000);
+    });
+
     if (reduce || !window.matchMedia('(hover: hover)').matches) return;
 
     /* Pointer spotlight on cards */
