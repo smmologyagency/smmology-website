@@ -163,6 +163,37 @@
     }
 
 
+    /* Testimonial carousel: slides on its own, pauses on hover or focus */
+    document.querySelectorAll('.t-carousel').forEach(function (car) {
+      var slides = car.querySelectorAll('.t-slide');
+      var dotsBox = car.querySelector('.t-dots');
+      if (slides.length < 2) return;
+      var i = 0, timer = null, paused = false;
+      var dots = Array.prototype.map.call(slides, function (_, k) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 't-dot'; d.setAttribute('aria-label', 'Testimonial ' + (k + 1));
+        d.addEventListener('click', function () { go(k); restart(); });
+        dotsBox.appendChild(d); return d;
+      });
+      function go(k) {
+        var prev = slides[i];
+        prev.classList.remove('is-on'); prev.classList.add('is-leaving'); prev.setAttribute('aria-hidden', 'true');
+        setTimeout(function () { prev.classList.remove('is-leaving'); }, 900);
+        i = (k + slides.length) % slides.length;
+        slides[i].classList.add('is-on'); slides[i].removeAttribute('aria-hidden');
+        dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      }
+      function restart() { clearInterval(timer); if (!reduce && !paused) timer = setInterval(function () { go(i + 1); }, 6500); }
+      car.querySelector('.t-prev').addEventListener('click', function () { go(i - 1); restart(); });
+      car.querySelector('.t-next').addEventListener('click', function () { go(i + 1); restart(); });
+      car.addEventListener('mouseenter', function () { paused = true; clearInterval(timer); });
+      car.addEventListener('mouseleave', function () { paused = false; restart(); });
+      car.addEventListener('focusin', function () { paused = true; clearInterval(timer); });
+      car.addEventListener('focusout', function () { paused = false; restart(); });
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', n === 0 ? 'true' : 'false'); });
+      restart();
+    });
+
     if (reduce || !window.matchMedia('(hover: hover)').matches) return;
 
     /* Pointer spotlight on cards */

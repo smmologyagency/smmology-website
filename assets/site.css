@@ -227,3 +227,25 @@ nav.is-top.on-dark .nav-burger span { background: #fff; }
 @media (max-width: 900px) { .menu-open nav.on-dark .nav-logo { color: #404C70 !important; } }
 .menu-open nav.is-top.on-dark .nav-links a:not(.btn):not(.btn-pink) { color: #161B28 !important; }
 .menu-open nav.is-top.on-dark .nav-links .btn, .menu-open nav.is-top.on-dark .btn-pink { background: #404C70 !important; color: #fff !important; }
+
+/* Testimonial carousel (homepage, beside Ken's video) */
+.t-carousel { padding: 48px 44px 36px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.t-track { display: grid; }
+.t-slide { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translate3d(24px, 0, 0); visibility: hidden; transition: opacity .7s var(--ease-out), transform .9s var(--ease-out), visibility .7s; }
+.t-slide.is-on { opacity: 1; transform: none; visibility: visible; }
+.t-slide.is-leaving { transform: translate3d(-24px, 0, 0); }
+.t-slide blockquote { font-family: var(--hf); font-style: italic; font-weight: 500; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; color: #fff; margin: 0 0 24px; }
+.t-slide figcaption { display: flex; align-items: center; gap: 14px; }
+.t-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--rose, #EDA4BF); color: #161B28; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; }
+.t-slide strong { display: block; color: #fff; font-weight: 600; font-size: .95rem; }
+.t-slide small { display: block; color: #C5CBDD; font-size: .8rem; }
+.t-controls { display: flex; align-items: center; gap: 12px; margin-top: 32px; }
+.t-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .3s, border-color .3s; }
+.t-btn svg { width: 18px; height: 18px; }
+.t-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.5); }
+.t-btn:focus-visible, .t-dot:focus-visible { outline: 2px solid #F4BFD2; outline-offset: 3px; }
+.t-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.t-dot { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: width .5s var(--ease-out), background .3s; }
+.t-dot[aria-current="true"] { width: 24px; background: #F4BFD2; }
+@media (max-width: 900px) { .t-carousel { padding: 32px 24px 28px; } }
+@media (max-width: 800px) { .t-wrap { grid-template-columns: 1fr !important; } .t-wrap video { min-height: 0 !important; aspect-ratio: 9 / 16; max-height: 70vh; } }
