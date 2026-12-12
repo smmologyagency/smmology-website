@@ -7,7 +7,7 @@
   <meta name="description" content="Creator resources, social media strategy tips, and gear guides from Diana De La O at Smmology." />
   <link rel="canonical" href="https://www.smmology.us/blog" />
   <link rel="icon" type="image/jpeg" href="/assets/logo-navy.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..800;1,400..700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Meta Pixel -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -117,8 +117,9 @@
     .section-navy em, .card-popular .card-tier, .card-popular .check-list li::before, .footer-links a:hover, footer a:hover { color: var(--rose); }
     body { font-variant-numeric: lining-nums; }
   </style>
-  <link rel="stylesheet" href="/assets/site.css?v=20261211g" />
-  <script src="/assets/site.js?v=20261211g" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/luxe.css?v=20261212a" />
+  <script src="/assets/site.js?v=20261212a" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -126,17 +127,21 @@
   <nav>
     <div class="nav-inner">
       <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-        <img src="/assets/logo-navy.jpg" alt="Smmology" style="height:36px;width:36px;border-radius:8px;object-fit:cover;">
+        <img src="/assets/logo-navy.jpg" alt="Smmology" style="height:36px;width:36px;border-radius:8px;object-fit:cover;" />
         <span class="nav-logo">Smmology</span>
       </a>
       <div class="nav-links">
-        <a href="/about">About</a>
-        <a href="/#services">Services</a>
-        <a href="/method">The Martini Method</a>
-        <a href="/portfolio">Portfolio</a>
-        <a href="/blog" class="active">Blog</a>
-        <a href="https://app.smmology.us" target="_blank">Log In →</a>
-        <a href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank" class="btn btn-pink">Book a Free Call</a>
+        <div class="nav-pill">
+          <a href="/about">About</a>
+          <a href="/#services">Services</a>
+          <a href="/method">The Martini Method</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/blog" class="active" aria-current="page">Blog</a>
+        </div>
+        <div class="nav-actions">
+          <a href="https://app.smmology.us" target="_blank" class="nav-login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Log in</a>
+          <a href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank" class="btn btn-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>Book a call</a>
+        </div>
       </div>
     </div>
   </nav>

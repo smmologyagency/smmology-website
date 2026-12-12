@@ -24,7 +24,7 @@
   }
   </script>
   <link rel="icon" type="image/jpeg" href="assets/logo-navy.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..800;1,400..700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Meta Pixel -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -488,8 +488,9 @@
     .section-navy em, .card-popular .card-tier, .card-popular .check-list li::before, .footer-links a:hover, footer a:hover { color: var(--rose); }
     body { font-variant-numeric: lining-nums; }
   </style>
-  <link rel="stylesheet" href="/assets/site.css?v=20261211g" />
-  <script src="/assets/site.js?v=20261211g" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/luxe.css?v=20261212a" />
+  <script src="/assets/site.js?v=20261212a" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -497,43 +498,62 @@
   <!-- NAV -->
   <nav>
     <div class="nav-inner">
-      <a href="/" style="display:flex;align-items:center;gap:10px;">
-        <img src="assets/logo-navy.jpg" alt="Smmology" style="height:36px;width:36px;border-radius:8px;object-fit:cover;" />
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <img src="/assets/logo-navy.jpg" alt="Smmology" style="height:36px;width:36px;border-radius:8px;object-fit:cover;" />
         <span class="nav-logo">Smmology</span>
       </a>
-            <div class="nav-links">
-        <a href="/about">About</a>
-        <a href="/#services">Services</a>
-        <a href="/method">The Martini Method</a>
-        <a href="/portfolio">Portfolio</a>
-        <a href="/blog">Blog</a>
-        <a href="https://app.smmology.us" target="_blank">Log In →</a>
-        <a href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank" class="btn btn-pink">Book a Free Call</a>
+      <div class="nav-links">
+        <div class="nav-pill">
+          <a href="/about">About</a>
+          <a href="/#services">Services</a>
+          <a href="/method">The Martini Method</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/blog">Blog</a>
+        </div>
+        <div class="nav-actions">
+          <a href="https://app.smmology.us" target="_blank" class="nav-login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Log in</a>
+          <a href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank" class="btn btn-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>Book a call</a>
+        </div>
       </div>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero lx-hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-badge"><span></span> Sacramento, CA · Social Media Management</div>
+        <div class="hero-badge">Sacramento, CA · Social media management</div>
         <h1>You didn't start your business to become a <em>Content Creator.</em> But I did.</h1>
-        <p>Plan it yourself with the Smmology app, get help with the editing, or hand me the whole thing. Every post gets a job with The Martini Method: Attract, Engage, Convert, Buy.</p>
-        <div class="hero-btns">
-          <a href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank" class="btn btn-pink btn-lg">Book a Free Call →</a>
-          <a href="#services" class="btn btn-outline btn-lg">See Services</a>
+        <p class="lx-q" id="lx-q">How hands-on do you want me?</p>
+        <div class="lx-toggle" role="group" aria-labelledby="lx-q">
+          <button type="button" data-tier="s" aria-pressed="false">Strategist</button>
+          <button type="button" data-tier="d" aria-pressed="true">Director</button>
+          <button type="button" data-tier="c" aria-pressed="false">CEO</button>
         </div>
-        <div class="hero-proof hero-rot" aria-label="What clients say">
+        <div class="lx-tier" aria-live="polite">
+          <div class="lx-tier-body">
+            <div class="lx-tier-head"><h2 data-f="name">The Director</h2><span class="lx-tag" data-f="tag">You film, I edit</span></div>
+            <p class="lx-pitch" data-f="pitch">You run the show from the Smmology app. Send me your footage and I'll edit it to match your plan.</p>
+            <ul class="lx-points" data-f="points"><li>Everything in The Strategist</li><li>8 edited Reels a month</li><li>Captions polished in your brand voice</li></ul>
+          </div>
+          <div class="lx-tier-foot">
+            <span class="lx-price" data-f="price">From $997 <small>a month</small></span>
+            <a class="btn btn-pink" data-f="cta" href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank">Book a discovery call →</a>
+          </div>
+        </div>
+      </div>
+      <div class="lx-photo">
+        <img src="/assets/diana-hero.jpg" alt="Diana De La O on a call with her laptop while hands hold out a phone, camera, ring light and coffee" width="864" height="1152" />
+        <div class="lx-quote">
+          <div class="lx-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div>
+          <div class="hero-proof hero-rot" aria-label="What clients say">
           <p class="hp-item is-on">"Working with Diana completely changed how I show up on social media. Our business has never been more visible."<span>Ken Santoro, Caffè Santoro</span></p>
           <p class="hp-item" aria-hidden="true">"I definitely enjoy your app and the guidance in the feedback it is giving. As well as the recommendations from you."<span>Tiffany, Her Balanced Path</span></p>
           <p class="hp-item" aria-hidden="true">"I really enjoyed our conversation and appreciate you taking the time to hear my vision and dreams for Her Balanced Path."<span>Tiffany, Her Balanced Path</span></p>
           <p class="hp-item" aria-hidden="true">"Thank you again for hearing my vision and being willing to help me build it."<span>Tiffany, Her Balanced Path</span></p>
           <p class="hp-item" aria-hidden="true">"I really enjoy working with you and you have been incredibly helpful"<span>Tiffany, Her Balanced Path</span></p>
         </div>
-      </div>
-      <div class="hero-visual" style="padding:0;overflow:hidden;">
-        <img src="/assets/diana-hero.jpg" alt="Diana De La O on a call with her laptop while hands hold out a phone, camera, ring light and coffee" width="864" height="1152" style="width:100%;height:100%;min-height:420px;object-fit:cover;object-position:center 30%;display:block;border-radius:28px;" />
+        </div>
       </div>
     </div>
   </section>
@@ -1239,5 +1259,29 @@
   })();
   </script>
 
+  <script>
+  (function () {
+    var T = {
+      s: { name: 'The Strategist', tag: 'Founding member price', pitch: 'Plan it yourself, with a real strategy behind every post, inside the Smmology app.', points: ['Full content strategy every month', '30-day visual content calendar', 'Video scripts and unlimited ideas'], price: '$97 <small>a month <s>$297</s></small>', cta: 'Claim your spot →', href: 'https://app.smmology.us/signup', ext: false },
+      d: { name: 'The Director', tag: 'You film, I edit', pitch: "You run the show from the Smmology app. Send me your footage and I'll edit it to match your plan.", points: ['Everything in The Strategist', '8 edited Reels a month', 'Captions polished in your brand voice'], price: 'From $997 <small>a month</small>', cta: 'Book a discovery call →', href: 'https://calendar.app.google/JQLJ23KJ7SjfpL8k9', ext: true },
+      c: { name: 'The CEO', tag: 'Done for you · waitlist', pitch: 'Hand me the keys. I log in, run your accounts, and handle your social from start to finish.', points: ['Everything in The Director', 'Scheduling and posting across platforms', 'Comment and DM community management'], price: 'From $1,997 <small>a month</small>', cta: 'Join the waitlist →', href: 'https://apply.smmology.us', ext: true }
+    };
+    var box = document.querySelector('.lx-tier'); if (!box) return;
+    var btns = document.querySelectorAll('.lx-toggle button');
+    function f(n) { return box.querySelector('[data-f="' + n + '"]'); }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = T[b.dataset.tier];
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        f('name').textContent = t.name; f('tag').textContent = t.tag; f('pitch').textContent = t.pitch;
+        f('points').innerHTML = t.points.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+        f('price').innerHTML = t.price;
+        var a = f('cta'); a.textContent = t.cta; a.href = t.href;
+        if (t.ext) a.target = '_blank'; else a.removeAttribute('target');
+        box.classList.remove('lx-fade'); void box.offsetWidth; box.classList.add('lx-fade');
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
