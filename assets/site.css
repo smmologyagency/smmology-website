@@ -260,7 +260,7 @@ nav.is-top.on-dark .nav-burger span { background: #fff; }
 .hero-rot { position: relative; }
 .hero-rot .hp-bar { position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: rgba(237,164,191,.35); overflow: hidden; }
 .hero-rot .hp-bar i { display: block; width: 100%; height: 100%; background: #C76A8F; transform-origin: top; transform: scaleY(0); }
-.hero-rot.is-timing .hp-bar i { transform: scaleY(1); transition: transform 6s linear; }
+.hero-rot.is-timing .hp-bar i { transform: scaleY(1); transition: transform var(--dur, 8s) linear; }
 .hero.hero .hero-proof.hero-rot { border-left-color: transparent; }
 
 

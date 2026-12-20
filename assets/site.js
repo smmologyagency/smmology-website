@@ -163,6 +163,12 @@
     }
 
 
+    /* How long a quote stays up: enough to read it (about 3 words a second), never under 7 seconds */
+    function readTime(el) {
+      var words = (el.textContent || '').trim().split(/\s+/).length;
+      return Math.max(7000, Math.round(words * 330 + 3000));
+    }
+
     /* Testimonial carousel: slides on its own, pauses on hover or focus */
     document.querySelectorAll('.t-carousel').forEach(function (car) {
       var slides = car.querySelectorAll('.t-slide');
@@ -183,12 +189,12 @@
         slides[i].classList.add('is-on'); slides[i].removeAttribute('aria-hidden');
         dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
       }
-      function restart() { clearInterval(timer); if (!reduce && !paused) timer = setInterval(function () { go(i + 1); }, 6500); }
+      function restart() { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(function () { go(i + 1); restart(); }, readTime(slides[i].querySelector('blockquote'))); }
       car.querySelector('.t-prev').addEventListener('click', function () { go(i - 1); restart(); });
       car.querySelector('.t-next').addEventListener('click', function () { go(i + 1); restart(); });
-      car.addEventListener('mouseenter', function () { paused = true; clearInterval(timer); });
+      car.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
       car.addEventListener('mouseleave', function () { paused = false; restart(); });
-      car.addEventListener('focusin', function () { paused = true; clearInterval(timer); });
+      car.addEventListener('focusin', function () { paused = true; clearTimeout(timer); });
       car.addEventListener('focusout', function () { paused = false; restart(); });
       dots.forEach(function (d, n) { d.setAttribute('aria-current', n === 0 ? 'true' : 'false'); });
       restart();
@@ -217,8 +223,10 @@
       box.appendChild(bar);
       var k = 0, hold = false, t;
       function tick() {
+        var dur = readTime(items[k]);
+        box.style.setProperty('--dur', dur + 'ms');
         box.classList.remove('is-timing'); void box.offsetWidth; box.classList.add('is-timing');
-        clearTimeout(t); t = setTimeout(next, 6000);
+        clearTimeout(t); t = setTimeout(next, dur);
       }
       function next() {
         if (hold || document.hidden) { t = setTimeout(next, 800); return; }
