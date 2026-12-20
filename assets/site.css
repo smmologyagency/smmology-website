@@ -278,3 +278,15 @@ html:not([data-tx="words"]) .tx-w { opacity: 1; transform: none; transition: non
 .hero .hero-proof.hero-rot { display: block; overflow: hidden; transition: height .6s var(--ease-out); }
 .hero .hero-proof.hero-rot p.hp-item { position: absolute; top: 0; left: 0; right: 0; }
 .hero .hero-proof.hero-rot p.hp-item.is-on { position: relative; }
+
+/* Quote card: a slow, subtle float (off for anyone who asks for less motion) */
+@keyframes lx-float {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(4px, -5px, 0); }
+  50%  { transform: translate3d(0, -8px, 0); }
+  75%  { transform: translate3d(-4px, -4px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.lx-quote { animation: lx-float 7s ease-in-out infinite; will-change: transform; }
+.lx-quote:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lx-quote { animation: none; } }
