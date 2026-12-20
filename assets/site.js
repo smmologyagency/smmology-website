@@ -231,10 +231,14 @@
       function next() {
         if (hold || document.hidden) { t = setTimeout(next, 800); return; }
         var old = items[k];
+        box.style.height = box.offsetHeight + 'px';
         old.classList.remove('is-on'); old.classList.add('is-out'); old.setAttribute('aria-hidden', 'true');
         setTimeout(function () { old.classList.remove('is-out'); }, 1000);
         k = (k + 1) % items.length;
         items[k].classList.add('is-on'); items[k].removeAttribute('aria-hidden');
+        var target = items[k].offsetHeight;
+        requestAnimationFrame(function () { box.style.height = target + 'px'; });
+        setTimeout(function () { box.style.height = ''; }, 700);
         tick();
       }
       box.addEventListener('mouseenter', function () { hold = true; });

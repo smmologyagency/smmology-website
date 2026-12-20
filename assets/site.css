@@ -273,3 +273,8 @@ html:not([data-tx="words"]) .tx-w { opacity: 1; transform: none; transition: non
 
 @media (prefers-reduced-motion: reduce) { .tx-w { opacity: 1 !important; transform: none !important; } }
 .hero-proof .tx-w, .t-slide .tx-w { display: inline-block !important; margin: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; }
+
+/* Quote card fits each quote: only the showing quote takes up space, the height eases between quotes */
+.hero .hero-proof.hero-rot { display: block; overflow: hidden; transition: height .6s var(--ease-out); }
+.hero .hero-proof.hero-rot p.hp-item { position: absolute; top: 0; left: 0; right: 0; }
+.hero .hero-proof.hero-rot p.hp-item.is-on { position: relative; }
