@@ -290,3 +290,4 @@ html:not([data-tx="words"]) .tx-w { opacity: 1; transform: none; transition: non
 .lx-quote { animation: lx-float 7s ease-in-out infinite; will-change: transform; }
 .lx-quote:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .lx-quote { animation: none; } }
+.t-slide blockquote.t-long { font-size: clamp(1rem, 1.15vw, 1.08rem); line-height: 1.55; }
