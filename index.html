@@ -537,7 +537,7 @@
             <ul class="lx-points" data-f="points"><li>Everything in The Strategist</li><li>8 edited Reels or TikToks per 4-week cycle, up to 90 seconds each</li><li>Captions polished in your brand voice</li></ul>
           </div>
           <div class="lx-tier-foot">
-            <span class="lx-price" data-f="price">From $997 <small>a month</small></span>
+            <span class="lx-price" data-f="price">From $997 <small>per 4-week cycle</small></span>
             <a class="btn btn-pink" data-f="cta" href="https://calendar.app.google/JQLJ23KJ7SjfpL8k9" target="_blank">Book a discovery call →</a>
           </div>
         </div>
@@ -598,7 +598,7 @@
           <div class="card-tier">The Director</div>
           <div class="card-from">Starting at</div>
           <div class="card-price">$997</div>
-          <div class="card-cycle">per month · 8 edited Reels or TikToks per 4-week cycle</div>
+          <div class="card-cycle">per 4-week cycle · 8 edited Reels or TikToks</div>
           <p class="card-desc">You run the show from the Smmology app. Send me your footage and I'll edit it to match your plan.</p>
           <hr class="card-divider" />
           <ul class="check-list">
@@ -617,16 +617,16 @@
           <div class="card-tier">The CEO</div>
           <div class="card-from">Starting at</div>
           <div class="card-price">$1,997</div>
-          <div class="card-cycle">per month · limited spots · waitlist open</div>
+          <div class="card-cycle">per 4-week cycle · limited spots · waitlist open</div>
           <p class="card-desc">Hand me the keys. I log in, run your accounts, and handle your social from start to finish.</p>
           <hr class="card-divider" />
           <ul class="check-list">
             <li>Everything in The Director</li>
             <li>I manage your accounts directly</li>
-            <li>Monthly strategy built &amp; run for you</li>
+            <li>Strategy built &amp; run for you every cycle</li>
             <li>Scheduling &amp; posting across platforms</li>
             <li>Comment &amp; DM community management</li>
-            <li>Monthly analytics report &amp; strategy call</li>
+            <li>Analytics report &amp; strategy call every cycle</li>
           </ul>
           <p class="card-note">On-site filming and done-for-you ideation &amp; scripting are available as add-ons.</p>
           <a href="https://apply.smmology.us" target="_blank" class="btn btn-pink" style="text-align:center;">Join the Waitlist →</a>
@@ -722,7 +722,7 @@
             <div class="summary-tag">Your package</div>
             <ul class="summary-list" id="summary-list"></ul>
             <div class="summary-totals">
-              <div><span>Monthly</span><strong id="total-monthly">$0</strong></div>
+              <div><span>Recurring</span><strong id="total-monthly">$0</strong></div>
               <div><span>One-time</span><strong id="total-once">$0</strong></div>
             </div>
             <div class="summary-due" id="summary-due"></div>
@@ -929,10 +929,10 @@
     var SIGNUP = 'https://app.smmology.us/signup';
 
     var PLANS = [
-      { id: 'none', name: 'Just add-ons', meta: 'No monthly plan', price: 0 },
+      { id: 'none', name: 'Just add-ons', meta: 'No plan', price: 0 },
       { id: 'strategist', name: 'The Strategist', meta: '$97/mo · founding price', price: 97 },
-      { id: 'director', name: 'The Director', meta: 'From $997/mo · 8 edited Reels per 4-week cycle', price: 997, from: true },
-      { id: 'ceo', name: 'The CEO', meta: 'From $1,997/mo · waitlist', price: 1997, from: true }
+      { id: 'director', name: 'The Director', meta: 'From $997 per 4-week cycle · 8 edited Reels', price: 997, from: true, per: '/4 weeks' },
+      { id: 'ceo', name: 'The CEO', meta: 'From $1,997 per 4-week cycle · waitlist', price: 1997, from: true, per: '/4 weeks' }
     ];
 
     var ADDONS = {
@@ -1132,7 +1132,7 @@
     function lines() {
       var out = [];
       var plan = PLANS.filter(function (p) { return p.id === state.plan; })[0];
-      if (plan.id !== 'none') out.push({ name: plan.name, label: (plan.from ? 'from ' : '') + money(plan.price) + '/mo' });
+      if (plan.id !== 'none') out.push({ name: plan.name, label: (plan.from ? 'from ' : '') + money(plan.price) + (plan.per || '/mo') });
       Object.keys(state.addons).forEach(function (id) {
         var a = ADDONS[id];
         out.push({ name: a.name, label: (a.from ? 'from ' : '') + money(a.price) + (a.billing === 'monthly' ? '/mo' : '') });
@@ -1195,7 +1195,7 @@
       var ls = lines();
       if (!ls.length) { btn.textContent = 'Add something first'; setTimeout(function () { btn.textContent = 'Copy my package'; }, 1600); return; }
       var text = 'My Smmology package:\n' + ls.map(function (l) { return '- ' + l.name + ' (' + l.label + ')'; }).join('\n') +
-        '\nMonthly: ' + document.getElementById('total-monthly').textContent +
+        '\nRecurring: ' + document.getElementById('total-monthly').textContent +
         ' | One-time: ' + document.getElementById('total-once').textContent;
       var done = function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy my package'; }, 1800); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy your package:', text); });
@@ -1262,8 +1262,8 @@
   (function () {
     var T = {
       s: { name: 'The Strategist', tag: 'Founding member price', pitch: 'Plan it yourself, with a real strategy behind every post, inside the Smmology app.', points: ['Full content strategy every month', '30-day visual content calendar', 'Video scripts and unlimited ideas'], price: '$97 <small>a month</small>', cta: 'Claim your spot →', href: 'https://app.smmology.us/signup', ext: false },
-      d: { name: 'The Director', tag: 'You film, I edit', pitch: "You run the show from the Smmology app. Send me your footage and I'll edit it to match your plan.", points: ['Everything in The Strategist', '8 edited Reels or TikToks per 4-week cycle, up to 90 seconds each', 'Captions polished in your brand voice'], price: 'From $997 <small>a month</small>', cta: 'Book a discovery call →', href: 'https://calendar.app.google/JQLJ23KJ7SjfpL8k9', ext: true },
-      c: { name: 'The CEO', tag: 'Done for you · waitlist', pitch: 'Hand me the keys. I log in, run your accounts, and handle your social from start to finish.', points: ['Everything in The Director', 'Scheduling and posting across platforms', 'Comment and DM community management'], price: 'From $1,997 <small>a month</small>', cta: 'Join the waitlist →', href: 'https://apply.smmology.us', ext: true }
+      d: { name: 'The Director', tag: 'You film, I edit', pitch: "You run the show from the Smmology app. Send me your footage and I'll edit it to match your plan.", points: ['Everything in The Strategist', '8 edited Reels or TikToks per 4-week cycle, up to 90 seconds each', 'Captions polished in your brand voice'], price: 'From $997 <small>per 4-week cycle</small>', cta: 'Book a discovery call →', href: 'https://calendar.app.google/JQLJ23KJ7SjfpL8k9', ext: true },
+      c: { name: 'The CEO', tag: 'Done for you · waitlist', pitch: 'Hand me the keys. I log in, run your accounts, and handle your social from start to finish.', points: ['Everything in The Director', 'Scheduling and posting across platforms', 'Comment and DM community management'], price: 'From $1,997 <small>per 4-week cycle</small>', cta: 'Join the waitlist →', href: 'https://apply.smmology.us', ext: true }
     };
     var box = document.querySelector('.lx-tier'); if (!box) return;
     var btns = document.querySelectorAll('.lx-toggle button');
