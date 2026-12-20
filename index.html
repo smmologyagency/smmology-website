@@ -668,7 +668,7 @@
           <div class="addon-icon ico-tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg></div>
           <h4>Paid Ads Management</h4>
           <p>Meta ad campaigns built, targeted, and optimized to bring in real customers, not just likes.</p>
-          <div class="addon-foot"><span class="addon-price">$497/mo <small>+ ad spend</small></span><span class="addon-more">What's included →</span></div>
+          <div class="addon-foot"><span class="addon-price">$497 <small>per cycle + ad spend</small></span><span class="addon-more">What's included →</span></div>
         </button>
         <button type="button" class="addon" data-addon="audit">
           <div class="addon-icon ico-tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></div>
@@ -692,7 +692,7 @@
           <div class="addon-icon ico-tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></div>
           <h4>Google Business Profile</h4>
           <p>Weekly posts, fresh photos, and review replies to help you show up in local searches.</p>
-          <div class="addon-foot"><span class="addon-price">$197/mo</span><span class="addon-more">What's included →</span></div>
+          <div class="addon-foot"><span class="addon-price">$197 <small>per cycle</small></span><span class="addon-more">What's included →</span></div>
         </button>
         <button type="button" class="addon addon-wide" data-addon="website">
           <div class="addon-icon ico-tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></svg></div>
@@ -1009,16 +1009,16 @@
       },
       ads: {
         icon: '📈', name: 'Paid Ads Management', price: 497, billing: 'monthly',
-        priceLabel: '$497/mo <small>+ your ad budget</small>',
+        priceLabel: '$497 <small>per 4-week cycle + your ad budget</small>',
         pitch: 'Boosting posts and hoping isn’t a strategy. I build Meta (Facebook & Instagram) campaigns aimed at one thing: real customers walking through your door.',
         includes: [
           'Campaign strategy and local audience targeting',
           'Ad creative and copy, made from your best content',
           'Meta Pixel and conversion tracking setup',
           'Weekly monitoring, A/B testing, and optimization',
-          'Monthly results report: leads, cost per result, and what’s next'
+          'Results report each cycle: leads, cost per result, and what’s next'
         ],
-        extra: '<div class="dialog-box"><strong>Your ad budget is not included.</strong> Ad spend is paid directly to Meta on your own card, so you stay in full control and see every dollar. We recommend starting at $300+/month in ad spend.</div>',
+        extra: '<div class="dialog-box"><strong>Your ad budget is not included.</strong> Ad spend is paid directly to Meta on your own card, so you stay in full control and see every dollar. We recommend starting at $300+/month in ad spend.</div><p class="dialog-note" style="margin-top:12px;">Billed per 4-week cycle, only in the cycles you choose. Add it one cycle and skip it the next.</p>',
         value: 'Every dollar is tracked to a result, so you know exactly what your ads bring in.'
       },
       audit: {
@@ -1082,17 +1082,17 @@
       },
       gbp: {
         icon: '📍', name: 'Google Business Profile', price: 197, billing: 'monthly',
-        priceLabel: '$197/mo',
+        priceLabel: '$197 <small>per 4-week cycle</small>',
         pitch: 'When locals search “near me,” Google decides who shows up. An active, well-kept profile is one of the cheapest ways to get found and get calls.',
         includes: [
-          'Full profile optimization in month one',
+          'Full profile optimization in your first cycle',
           'Weekly Google posts (offers, updates, events)',
-          'Fresh photos uploaded every month',
+          'Fresh photos uploaded every cycle',
           'Review replies within 48 hours',
           'Hours, holiday, and Q&A updates',
-          'Monthly report: searches, calls, and direction requests'
+          'Report each cycle: searches, calls, and direction requests'
         ],
-        extra: '',
+        extra: '<p class="dialog-note" style="margin-top:12px;">Billed per 4-week cycle, only in the cycles you choose. Add it one cycle and skip it the next.</p>',
         value: 'Show up higher in local searches and turn more searches into calls and visits.'
       }
     };
@@ -1116,7 +1116,7 @@
       var a = ADDONS[id];
       var l = document.createElement('label');
       l.className = 'opt';
-      var meta = (a.from ? 'From ' : '') + money(a.price) + (a.billing === 'monthly' ? '/mo' : '') + (id === 'ads' ? ' + ad spend' : '');
+      var meta = (a.from ? 'From ' : '') + money(a.price) + (a.billing === 'monthly' ? ' per 4-week cycle' : '') + (id === 'ads' ? ' + ad spend' : '');
       l.innerHTML = '<input type="checkbox" value="' + id + '">' +
         '<div><div class="opt-name">' + a.name + '</div><div class="opt-meta">' + meta + '</div></div>';
       extraWrap.appendChild(l);
@@ -1135,7 +1135,7 @@
       if (plan.id !== 'none') out.push({ name: plan.name, label: (plan.from ? 'from ' : '') + money(plan.price) + (plan.per || '/mo') });
       Object.keys(state.addons).forEach(function (id) {
         var a = ADDONS[id];
-        out.push({ name: a.name, label: (a.from ? 'from ' : '') + money(a.price) + (a.billing === 'monthly' ? '/mo' : '') });
+        out.push({ name: a.name, label: (a.from ? 'from ' : '') + money(a.price) + (a.billing === 'monthly' ? '/4 weeks' : '') });
       });
       return out;
     }
